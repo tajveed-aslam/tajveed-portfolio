@@ -64,6 +64,33 @@ export const PROJECTS: Project[] = [
     note: `Live demo: click “Try the live demo” for a two-hour guest session, no sign-up needed, then “Try with sample CV & job” to see a full analysis in about 20 seconds, or upload your own CV. Only the extracted text is stored, never the file. ${LIVE_DEMO_NOTE}`,
   },
   {
+    slug:        "playwright-self-healing-skill",
+    title:       "Self-Healing Test Agent — AI Agent Skill",
+    tagline:     "Heals Playwright tests broken by stale selectors on your own agent, behind deterministic gates that refuse to hide real bugs.",
+    subtitle:    "AI Agent Skill · SKILL.md + Node.js + Playwright",
+    description:
+      "The Self-Healing Test Agent repackaged as a portable Agent Skill (the SKILL.md standard). Point any compatible agent at a failing Playwright suite: a local script runs the tests, classifies every failure and shows the page snapshot from the moment it failed; the agent proposes a locator fix; the script applies it only if it changes a single locator call, re-runs to verify, and reverts it if the heal doesn't hold. Failures that look like real product changes are left untouched and reported for a human. No API key, no npm dependencies, nothing leaves the machine.",
+    tech: ["Agent Skills (SKILL.md)", "Node.js", "Playwright", "TypeScript", "node:test", "Prompt Engineering"],
+    highlights: [
+      "Keeps the original's two deterministic gates as code the agent can't bypass: Gate 1 classifies Playwright's error before any fix (value mismatches and navigation errors go to a human), Gate 2 accepts only a one-line, single-locator edit, and the agent never writes test files itself",
+      "Every heal is verified by a re-run with a 3-attempt budget; edits are reverse-applied automatically when attempts run out or when a \"fix\" turns the failure into a value mismatch, without overwriting lines someone else changed",
+      "Reads Playwright's own error-context page snapshot, so DOM inspection works on any suite without a custom fixture; testing against Playwright 1.64 exposed and fixed a new zero-match error wording the original classifier missed",
+      "61 node:test tests, including 4 end-to-end runs against real Chromium with API-key variables stripped, a secret scanner and a dependency-free zip builder that gates the release, and a demo video rendered from a real run",
+    ],
+    github:   "https://github.com/tajveed-aslam/playwright-self-healing-skill",
+    demo:     null,
+    badge:    "AI Agent Skill",
+    icon:     "🩹",
+    ai:       true,
+    featured: false,
+    gallery: [
+      { src: "/projects/self-healing-skill/1-heal.jpg",   alt: "Agent chat beside a terminal: Gate 2 rejects an edit that touches expect, then accepts a single getByRole locator fix", caption: "A real run: Gate 2 refuses a weakened assertion, then accepts a one-locator fix" },
+      { src: "/projects/self-healing-skill/2-report.jpg", alt: "Self-healing report: one test healed with its diff, one cart-total mismatch left for a human with expected and received values", caption: "The report: healed with the diff, and the real price change left for a human" },
+      { src: "/projects/self-healing-skill/3-skill.jpg",  alt: "SKILL.md rendered on GitHub with name and description frontmatter, requirements (Node 18+, no API key) and the steps", caption: "SKILL.md: frontmatter, requirements and step-by-step instructions" },
+    ],
+    note: "No live demo: this is an agent skill. Install the playwright-self-healing folder (or the zip in dist/) into an agent that supports SKILL.md, such as Claude Code, and ask it to heal your failing Playwright tests. The repo includes a fictional demo project and a demo video of a real run.",
+  },
+  {
     slug:        "cv-job-match-skill",
     title:       "CV Job Match — AI Agent Skill",
     tagline:     "FitCheck's CV-to-job scoring as a sellable agent skill that runs on the buyer's own agent, with no API key.",
